@@ -5,23 +5,58 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wikipedia Image Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <header>
-        <h1>Wikipedia Image Search</h1>
-        <form id="search-form">
-            <input type="search" placeholder="Search images...." id="search-input">
-            <button type="submit">Search</button>
-        </form>
-    </header>
+    <div class="page">
+        <nav class="topbar">
+            <span class="brand">Commons <em>Index</em></span>
+            <span class="topbar-note">Images from Wikimedia Commons</span>
+        </nav>
 
-    <main>
-        <p id="status"></p>
-        <section id="results"></section>
-    </main>
+        <header class="hero">
+            <p class="eyebrow">Open knowledge, visually explored</p>
+            <h1>Find an image worth sharing.</h1>
+            <p class="lede">Search millions of freely licensed photographs, illustrations, and archival works from Wikimedia Commons.</p>
+
+            <form id="search-form">
+                <input type="search" placeholder="Try “modern architecture”" id="search-input" aria-label="Search images">
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="explore">
+                <span class="explore-label">Explore</span>
+                <button type="button" class="chip" data-query="Architecture">Architecture</button>
+                <button type="button" class="chip" data-query="Botanical drawings">Botanical drawings</button>
+                <button type="button" class="chip" data-query="Jazz musicians">Jazz musicians</button>
+            </div>
+        </header>
+
+        <main>
+            <p id="status"></p>
+            <section id="results"></section>
+        </main>
+
+        <footer class="footer">
+            <span>Independent search interface for Wikimedia Commons.</span>
+            <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Visit Wikimedia Commons</a>
+        </footer>
+    </div>
+
     <script src="script.js"></script>
+    <script>
+        // Explore chips: fill the input and run the existing search
+        document.querySelectorAll(".chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                document.getElementById("search-input").value = chip.dataset.query;
+                document.getElementById("search-form").requestSubmit();
+            });
+        });
+    </script>
 </body>
 
 </html>
